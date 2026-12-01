@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Palette ispirata ai caffè storici di Torino: crema, espresso, bordeaux, ottone */
+:root {
+  --bg: #f7f1e7;
+  --surface: #fffaf2;
+  --surface-2: #efe5d6;
+  --text: #2b1d14;
+  --muted: #76614f;
+  --border: #e0d2bd;
+  --accent: #7a2e2e;
+  --accent-contrast: #fffaf2;
+  --gold: #a9834a;
+  --ok: #3f6b3a;
+  --warn: #9a5b13;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #1a1310;
+  --surface: #241a15;
+  --surface-2: #30241d;
+  --text: #f1e6d6;
+  --muted: #b8a48f;
+  --border: #3e2f25;
+  --accent: #d98c7a;
+  --accent-contrast: #1a1310;
+  --gold: #d1ae74;
+  --ok: #8cc282;
+  --warn: #e3a957;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-gold: var(--gold);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  background: var(--bg);
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface p-4;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2 font-medium text-accent-contrast transition hover:opacity-90 active:scale-[0.98] disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 font-medium text-ink transition hover:bg-surface-2 active:scale-[0.98];
+  }
+  .btn-sm {
+    @apply min-h-9 px-3 py-1 text-sm;
+  }
+  .input {
+    @apply block w-full min-h-11 rounded-xl border border-line bg-surface px-3 py-2 text-ink placeholder:text-muted focus:border-accent focus:outline-none;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium;
+  }
+  .hint {
+    @apply mt-1 text-sm text-muted;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line bg-surface-2 px-2.5 py-0.5 text-xs font-medium;
+  }
+  .link {
+    @apply text-accent underline underline-offset-2;
+  }
+  .alert-error {
+    @apply rounded-xl border border-accent/40 bg-accent/10 p-3 text-sm;
+  }
+  .alert-ok {
+    @apply rounded-xl border border-ok/40 bg-ok/10 p-3 text-sm;
+  }
+}
